@@ -2405,9 +2405,9 @@ h3 {
 .paper-card__header {
   display: grid;
   grid-template-columns: auto auto 1fr auto;
-  gap: 10px;
+  gap: 12px;
   align-items: center;
-  padding-bottom: 15px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--rule);
   color: var(--slate);
   font-family: var(--mono);
@@ -2422,8 +2422,31 @@ h3 {
 }
 
 .paper-card__year {
-  padding-left: 10px;
-  border-left: 1px solid var(--rule);
+  display: inline-flex;
+  min-width: 88px;
+  min-height: 60px;
+  padding: 9px 13px 8px;
+  color: #fff;
+  background: var(--blue);
+  box-shadow: 4px 4px 0 rgba(31, 94, 255, 0.16);
+  font-size: 1.45rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.paper-card__year::before {
+  margin-bottom: 7px;
+  color: rgba(255, 255, 255, 0.75);
+  content: "Published";
+  font-size: 0.43rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .paper-card__track { justify-self: end; }

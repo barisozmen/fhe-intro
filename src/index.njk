@@ -488,8 +488,8 @@ permalink: /fhe-intro/index.html
           >
             <article>
               <header class="paper-card__header">
+                <time class="paper-card__year" datetime="{{ paper.year }}">{{ paper.year }}</time>
                 <span class="paper-card__number">P{{ paper.canon | pad2 }}</span>
-                <span class="paper-card__year">{{ paper.year }}</span>
                 <span class="paper-card__track">{{ paper.trackLabel }}</span>
                 <span class="paper-card__difficulty">{{ paper.difficulty }}</span>
               </header>
