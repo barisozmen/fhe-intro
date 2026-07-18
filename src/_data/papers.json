@@ -130,7 +130,7 @@
     ],
     "keyIdeas": ["bootstrapping", "bootstrappable encryption", "squashed decryption"],
     "why": "It converted an open-ended cryptographic dream into a construction and a research program.",
-    "url": "https://crypto.stanford.edu/craig/crypto_thesis.pdf"
+    "url": "https://crypto.stanford.edu/craig/craig-thesis.pdf"
   },
   {
     "id": "dghv10",
