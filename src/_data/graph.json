@@ -1,0 +1,38 @@
+{
+  "nodes": [
+    { "id": "rad", "label": "Privacy homomorphisms", "year": "1978", "x": 64, "y": 178, "kind": "concept" },
+    { "id": "gm", "label": "GM", "year": "1982", "x": 205, "y": 72, "kind": "classical" },
+    { "id": "paillier", "label": "Paillier", "year": "1999", "x": 365, "y": 68, "kind": "classical" },
+    { "id": "bgn", "label": "BGN", "year": "2005", "x": 522, "y": 68, "kind": "bridge" },
+    { "id": "lwe", "label": "LWE", "year": "2005", "x": 205, "y": 280, "kind": "primitive" },
+    { "id": "gentry", "label": "Gentry FHE", "year": "2009", "x": 365, "y": 280, "kind": "breakthrough" },
+    { "id": "dghv", "label": "DGHV", "year": "2010", "x": 522, "y": 356, "kind": "integer" },
+    { "id": "rlwe", "label": "Ring-LWE", "year": "2010", "x": 365, "y": 176, "kind": "primitive" },
+    { "id": "bgv", "label": "BGV", "year": "2012", "x": 542, "y": 162, "kind": "ring" },
+    { "id": "bfv", "label": "BFV", "year": "2012", "x": 700, "y": 112, "kind": "ring" },
+    { "id": "gsw", "label": "GSW", "year": "2013", "x": 542, "y": 270, "kind": "lattice" },
+    { "id": "fhew", "label": "FHEW", "year": "2014", "x": 700, "y": 264, "kind": "gate" },
+    { "id": "tfhe", "label": "TFHE", "year": "2016", "x": 864, "y": 264, "kind": "gate" },
+    { "id": "ckks", "label": "CKKS", "year": "2017", "x": 864, "y": 112, "kind": "approx" },
+    { "id": "production", "label": "Production systems", "year": "2021–", "x": 1040, "y": 178, "kind": "production" }
+  ],
+  "edges": [
+    { "from": "rad", "to": "gm", "label": "one operation" },
+    { "from": "gm", "to": "paillier", "label": "additive line" },
+    { "from": "paillier", "to": "bgn", "label": "+ one multiply" },
+    { "from": "rad", "to": "gentry", "label": "open problem" },
+    { "from": "lwe", "to": "gentry", "label": "lattice hardness" },
+    { "from": "lwe", "to": "rlwe", "label": "add ring structure" },
+    { "from": "gentry", "to": "dghv", "label": "integer variant" },
+    { "from": "gentry", "to": "bgv", "label": "leveled design" },
+    { "from": "rlwe", "to": "bgv", "label": "efficient base" },
+    { "from": "rlwe", "to": "bfv", "label": "efficient base" },
+    { "from": "lwe", "to": "gsw", "label": "simpler form" },
+    { "from": "gsw", "to": "fhew", "label": "gate refresh" },
+    { "from": "fhew", "to": "tfhe", "label": "torus + FFT" },
+    { "from": "bgv", "to": "ckks", "label": "scale management" },
+    { "from": "bfv", "to": "production", "label": "private lookup" },
+    { "from": "tfhe", "to": "production", "label": "programmable logic" },
+    { "from": "ckks", "to": "production", "label": "private vectors" }
+  ]
+}

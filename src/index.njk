@@ -1,0 +1,590 @@
+---
+layout: base.njk
+title: FHE Canon — A visual history of homomorphic encryption
+description: "From privacy homomorphisms to production encrypted computation: the ideas, schemes, mathematics, and systems that made FHE possible."
+permalink: /fhe-intro/index.html
+---
+
+<div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+
+<header class="site-header" data-site-header>
+  <a class="wordmark" href="#top" aria-label="FHE Canon, back to top">
+    <svg class="wordmark-signal" viewBox="0 0 34 20" aria-hidden="true">
+      <path d="M1 10h4l2-7 4 14 4-12 4 10 3-8 3 6h8" />
+    </svg>
+    <span>FHE <i>/</i> CANON</span>
+  </a>
+  <nav class="section-nav" aria-label="Page sections">
+    <a href="#history">History</a>
+    <a href="#genealogy">Genealogy</a>
+    <a href="#schemes">Schemes</a>
+    <a href="#mathematics">Mathematics</a>
+    <a href="#papers">Papers</a>
+    <a href="#reading">Reading</a>
+  </nav>
+  <span class="header-range" aria-hidden="true">1978—2026</span>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid page-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>Field atlas 01</span> Homomorphic encryption</p>
+        <h1 id="hero-title"><span>Compute</span><span>without</span><span class="hero-cipher-word">seeing.</span></h1>
+        <p class="hero-deck">A visual history of the cryptographic machine that evaluates a program while its inputs remain encrypted.</p>
+        <div class="hero-equation" aria-label="Decrypting an evaluated ciphertext gives the function applied to the plaintext messages">
+          <span class="equation-main">Dec<sub>sk</sub>(Eval<sub>pk</sub>(<i>f</i>, Enc(<i>x</i>)))</span>
+          <span class="equation-equals">=</span>
+          <span class="equation-result"><i>f</i>(<i>x</i>)</span>
+        </div>
+        <div class="hero-meta">
+          <div><strong>31 years</strong><span>from question to construction</span></div>
+          <div><strong>{{ atlas.history | length }} markers</strong><span>from 1978 to production</span></div>
+          <a href="#history">Begin at the question <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="cipher-demo" data-cipher-demo aria-labelledby="demo-title">
+        <div class="instrument-head">
+          <div>
+            <span class="instrument-index">LIVE MODEL / 001</span>
+            <h2 id="demo-title">Encrypted arithmetic</h2>
+          </div>
+          <span class="status-lamp"><i></i> client key held</span>
+        </div>
+
+        <div class="demo-stage" data-demo-stage="ready">
+          <div class="lattice-field" aria-hidden="true">
+            {% for ring in [1,2,3,4] %}<i style="--ring: {{ ring }}"></i>{% endfor %}
+          </div>
+          <div class="demo-route" aria-hidden="true"><span></span></div>
+
+          <div class="demo-inputs">
+            <label>
+              <span>private input A</span>
+              <input type="number" value="7" min="-99" max="99" inputmode="numeric" data-demo-a>
+            </label>
+            <div class="operation-switch" aria-label="Select operation">
+              <button type="button" class="is-active" data-demo-op="add" aria-pressed="true">+</button>
+              <button type="button" data-demo-op="multiply" aria-pressed="false">×</button>
+            </div>
+            <label>
+              <span>private input B</span>
+              <input type="number" value="4" min="-99" max="99" inputmode="numeric" data-demo-b>
+            </label>
+          </div>
+
+          <div class="cipher-packets" aria-live="polite">
+            <div><span>Enc(A)</span><code data-cipher-a>8f3a·17c2·a091</code></div>
+            <div><span>Enc(B)</span><code data-cipher-b>421d·e7b0·39f4</code></div>
+          </div>
+
+          <div class="server-readout">
+            <span>UNTRUSTED SERVER</span>
+            <strong data-server-status>Waiting for ciphertexts</strong>
+            <code data-cipher-result>••••·••••·••••</code>
+          </div>
+
+          <div class="demo-actions">
+            <button class="control-button control-button--primary" type="button" data-evaluate>
+              <span>Evaluate ciphertexts</span><i aria-hidden="true">→</i>
+            </button>
+            <button class="control-button" type="button" data-decrypt disabled>
+              <span>Decrypt locally</span><i aria-hidden="true">⌁</i>
+            </button>
+          </div>
+          <output class="demo-result" data-demo-result>Result remains sealed.</output>
+        </div>
+        <p class="instrument-note"><span>Conceptual model</span> The server receives ciphertexts and an evaluation key—not the secret decryption key.</p>
+      </div>
+    </div>
+
+    <div class="hero-signal page-shell" aria-hidden="true">
+      <span>PLAINTEXT</span>
+      <svg viewBox="0 0 1200 44" preserveAspectRatio="none">
+        <path class="signal-base" d="M0 22H1200" />
+        <path class="signal-live" d="M0 22h96l8-2 8 4 8-7 8 12 8-18 8 23 8-15 8 8 8-4h72l8-1 8 3 8-9 8 15 8-22 8 28 8-20 8 12 8-6h104l7-2 7 5 7-13 7 22 7-31 7 38 7-30 7 21 7-11 7 3h130l6-2 6 5 6-15 6 26 6-36 6 43 6-37 6 29 6-18 6 6h129l5-2 5 8 5-20 5 33 5-39 5 35 5-25 5 12 5-3h126l8-1 8 3 8-7 8 12 8-17 8 22 8-15 8 7 8-3h146" />
+      </svg>
+      <span>CIPHERTEXT + NOISE</span>
+    </div>
+  </section>
+
+  <section class="thesis-section section-block" aria-labelledby="thesis-title">
+    <div class="page-shell thesis-grid">
+      <div class="section-label"><span>00</span><p>The central problem</p></div>
+      <div class="thesis-copy reveal">
+        <p class="eyebrow">One question, held open</p>
+        <h2 id="thesis-title">Ordinary encryption protects data at rest and in transit. What protects it <em>during computation?</em></h2>
+      </div>
+      <div class="thesis-pair reveal">
+        <article>
+          <span class="thesis-year">1978</span>
+          <h3>The question</h3>
+          <p>Rivest, Adleman, and Dertouzos ask whether a data bank can operate on encrypted records without decoding them.</p>
+          <a href="https://people.csail.mit.edu/rivest/pubs/RAD78.pdf">Read the original paper <span aria-hidden="true">↗</span></a>
+        </article>
+        <div class="thesis-gap" aria-label="31 year gap"><span>31</span><i>years</i></div>
+        <article>
+          <span class="thesis-year">2009</span>
+          <h3>The construction</h3>
+          <p>Gentry shows how a scheme can refresh its own noisy ciphertexts by evaluating its decryption circuit homomorphically.</p>
+          <a href="https://crypto.stanford.edu/craig/">Read Gentry’s thesis <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="history-section section-block" id="history" aria-labelledby="history-title">
+    <div class="page-shell">
+      <div class="section-heading reveal">
+        <div class="section-label"><span>01</span><p>Historical signal</p></div>
+        <div>
+          <p class="eyebrow">{{ atlas.minYear }}—{{ atlas.maxYear }}</p>
+          <h2 id="history-title">The long route from algebraic trick to encrypted machine.</h2>
+        </div>
+        <p>Each era solves a different constraint: which operations survive encryption, how deep a circuit can run, and how noise can be controlled or removed.</p>
+      </div>
+
+      <div class="era-spectrum reveal" aria-label="Six eras in homomorphic encryption history">
+        {% for era in atlas.eras %}
+          <button type="button" data-era-filter="{{ era.id }}" style="--era-index: {{ loop.index }}">
+            <span>{{ era.range }}</span>
+            <strong>{{ era.label }}</strong>
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="timeline-controls reveal">
+        <div class="filter-group" role="group" aria-label="Filter the historical timeline">
+          <button class="is-active" type="button" data-era-filter="all" aria-pressed="true">All signals</button>
+          <button type="button" data-featured-filter aria-pressed="false">Decisive turns</button>
+        </div>
+        <p><output data-history-count>{{ atlas.history | length }}</output> markers · drag or scroll horizontally</p>
+      </div>
+
+      <div class="timeline-viewport reveal" data-timeline-viewport tabindex="0" aria-label="Scrollable history timeline">
+        <div class="timeline-ruler" aria-hidden="true">
+          {% for year in [1978, 1985, 1992, 1999, 2006, 2013, 2020, 2026] %}
+            <span><i></i>{{ year }}</span>
+          {% endfor %}
+        </div>
+        <ol class="timeline-list" data-timeline-list>
+          {% for event in atlas.history %}
+            <li data-era="{{ event.era }}" data-featured="{{ event.featured or false }}" class="timeline-event{% if event.featured %} is-featured{% endif %}">
+              <article>
+                <div class="event-topline"><time datetime="{{ event.year }}">{{ event.dateLabel }}</time><span>{{ event.kicker }}</span></div>
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.summary }}</p>
+                <div class="event-mechanism"><span>Mechanism</span><p>{{ event.mechanism }}</p></div>
+                <a href="{{ event.source }}">{{ event.sourceLabel }} <span aria-hidden="true">↗</span></a>
+              </article>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+
+      <div class="timeline-legend" aria-label="Timeline legend">
+        <span><i class="legend-dot legend-dot--decisive"></i>decisive turn</span>
+        <span><i class="legend-dot"></i>supporting marker</span>
+        <span>Cards summarize primary papers and first-party deployment reports.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="genealogy-section section-block" id="genealogy" aria-labelledby="genealogy-title">
+    <div class="page-shell">
+      <div class="section-heading section-heading--wide reveal">
+        <div class="section-label"><span>02</span><p>Scheme genealogy</p></div>
+        <div>
+          <p class="eyebrow">Not one linear succession</p>
+          <h2 id="genealogy-title">A family tree of different compromises.</h2>
+        </div>
+        <p>Partial schemes preserve one operation. Ring schemes favor packed arithmetic. Gate schemes make refresh the primitive. Approximate schemes trade exactness for vector throughput.</p>
+      </div>
+
+      <div class="genealogy-instrument reveal">
+        <div class="instrument-head genealogy-head">
+          <div>
+            <span class="instrument-index">DEPENDENCY MAP / 002</span>
+            <h3>Ideas, primitives, and descendants</h3>
+          </div>
+          <div class="graph-legend" aria-label="Graph colors">
+            <span><i class="graph-key graph-key--classical"></i>classical</span>
+            <span><i class="graph-key graph-key--ring"></i>ring arithmetic</span>
+            <span><i class="graph-key graph-key--gate"></i>gate bootstrap</span>
+          </div>
+        </div>
+        <div class="graph-scroller" tabindex="0" aria-label="Scrollable scheme genealogy">
+          <svg class="genealogy-graph" data-genealogy viewBox="0 0 1120 430" role="img" aria-labelledby="graph-title graph-description">
+            <title id="graph-title">Genealogy of homomorphic encryption schemes</title>
+            <desc id="graph-description">A network from privacy homomorphisms and LWE through Gentry FHE, BGV, BFV, FHEW, TFHE, CKKS, and production systems.</desc>
+          </svg>
+          <noscript>
+            <p>The graph requires JavaScript. The full chronology and capability table remain available on this page.</p>
+          </noscript>
+        </div>
+        <div class="graph-readout" aria-live="polite">
+          <span data-graph-year>1978—2026</span>
+          <strong data-graph-title>Select a node to trace its lineage.</strong>
+          <p data-graph-description>Connections mark conceptual influence, shared hardness assumptions, or implementation lineage—not protocol compatibility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="schemes-section section-block" id="schemes" aria-labelledby="schemes-title">
+    <div class="page-shell">
+      <div class="section-heading reveal">
+        <div class="section-label"><span>03</span><p>Capability field</p></div>
+        <div>
+          <p class="eyebrow">Choose by workload</p>
+          <h2 id="schemes-title">FHE is a spectrum, not a checkbox.</h2>
+        </div>
+        <p>Use the least powerful construction that expresses the computation. Every extra capability enlarges the implementation and parameter surface.</p>
+      </div>
+
+      <div class="scheme-filter-row reveal">
+        <div class="filter-group" role="group" aria-label="Filter scheme table">
+          <button class="is-active" type="button" data-scheme-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-scheme-filter="partial" aria-pressed="false">Partial</button>
+          <button type="button" data-scheme-filter="exact" aria-pressed="false">Exact arithmetic</button>
+          <button type="button" data-scheme-filter="approx" aria-pressed="false">Approximate</button>
+          <button type="button" data-scheme-filter="gate" aria-pressed="false">Gate</button>
+        </div>
+        <span><output data-scheme-count>{{ atlas.schemes | length }}</output> schemes shown</span>
+      </div>
+
+      <div class="scheme-table-wrap reveal" tabindex="0" aria-label="Scrollable comparison of homomorphic encryption schemes">
+        <table class="scheme-table">
+          <thead>
+            <tr>
+              <th scope="col">Scheme</th>
+              <th scope="col">Class</th>
+              <th scope="col">Addition</th>
+              <th scope="col">Multiplication</th>
+              <th scope="col">Value domain</th>
+              <th scope="col">Bootstrap</th>
+              <th scope="col">Best fit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for scheme in atlas.schemes %}
+              <tr data-scheme-row data-class="{{ scheme.class | lower }}" data-values="{{ scheme.values | lower }}" data-accent="{{ scheme.accent }}">
+                <th scope="row"><span class="scheme-mark scheme-mark--{{ scheme.accent }}"></span><strong>{{ scheme.name }}</strong><small>{{ scheme.year }} · {{ scheme.family }}</small></th>
+                <td>{{ scheme.class }}</td>
+                <td>{{ scheme.add }}</td>
+                <td>{{ scheme.multiply }}</td>
+                <td>{{ scheme.values }}</td>
+                <td>{{ scheme.bootstrap }}</td>
+                <td>{{ scheme.bestFor }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="choice-ladder reveal" aria-labelledby="choice-title">
+        <div class="choice-intro">
+          <span class="instrument-index">DECISION RULE / 003</span>
+          <h3 id="choice-title">Start with the computation, not the acronym.</h3>
+          <p>“Can we use FHE?” is usually the wrong first question. Ask what the server must do while blind.</p>
+        </div>
+        <ol>
+          <li><span>01</span><div><strong>No computation?</strong><p>Use ordinary authenticated encryption.</p></div></li>
+          <li><span>02</span><div><strong>Only sums or counts?</strong><p>Use additive PHE such as Paillier.</p></div></li>
+          <li><span>03</span><div><strong>Known, shallow arithmetic?</strong><p>Use leveled BFV, BGV, or CKKS.</p></div></li>
+          <li><span>04</span><div><strong>Unbounded or branch-heavy logic?</strong><p>Pay for bootstrapped FHE or redesign the workload.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="noise-section section-block" id="noise" aria-labelledby="noise-title">
+    <div class="page-shell noise-grid">
+      <div class="noise-copy reveal">
+        <div class="section-label"><span>04</span><p>The central constraint</p></div>
+        <p class="eyebrow">Security and failure share a source</p>
+        <h2 id="noise-title">Noise hides the secret. Multiplication spends the margin.</h2>
+        <p>An LWE-style ciphertext is intentionally imprecise. Additions increase that imprecision gently; multiplications amplify it. If the error crosses the decoding boundary, the plaintext is lost.</p>
+        <dl class="noise-definitions">
+          <div><dt>Addition</dt><dd>Usually cheap; noises combine.</dd></div>
+          <div><dt>Multiplication</dt><dd>Expensive; noise and ciphertext size grow.</dd></div>
+          <div><dt>Bootstrap</dt><dd>Evaluate decryption homomorphically to return to a fresh ciphertext.</dd></div>
+        </dl>
+        <p class="fine-print">This lab is a conceptual model, not a parameter estimator. Real budgets depend on the scheme, modulus chain, encoding, keys, and circuit.</p>
+      </div>
+
+      <div class="noise-lab reveal" data-noise-lab>
+        <div class="instrument-head">
+          <div>
+            <span class="instrument-index">NOISE BUDGET / 004</span>
+            <h3>Keep the signal decryptable</h3>
+          </div>
+          <span class="status-lamp" data-noise-status><i></i> healthy margin</span>
+        </div>
+        <div class="noise-screen">
+          <div class="noise-screen-grid" aria-hidden="true"></div>
+          <svg viewBox="0 0 640 160" preserveAspectRatio="none" aria-hidden="true">
+            <path class="noise-threshold" d="M0 26H640" />
+            <path class="noise-wave" data-noise-wave d="M0 120L640 120" />
+          </svg>
+          <div class="noise-scale" aria-hidden="true"><span>failure boundary</span><span>fresh ciphertext</span></div>
+        </div>
+        <div class="budget-meter">
+          <div><span>remaining margin</span><strong><output data-budget-value>88</output>%</strong></div>
+          <div class="meter-track"><i data-budget-bar style="--budget: 88%"></i></div>
+          <div class="depth-readout"><span>multiplicative depth</span><strong data-depth-value>0</strong></div>
+        </div>
+        <div class="operation-pad" role="group" aria-label="Apply conceptual ciphertext operations">
+          <button type="button" data-noise-op="add"><span>+</span>Add</button>
+          <button type="button" data-noise-op="multiply"><span>×</span>Multiply</button>
+          <button type="button" data-noise-op="rotate"><span>↻</span>Rotate</button>
+          <button class="bootstrap-button" type="button" data-noise-op="bootstrap"><span>⌁</span>Bootstrap</button>
+        </div>
+        <div class="lab-log">
+          <div><span>operation log</span><button type="button" data-noise-reset>reset</button></div>
+          <ol data-noise-log aria-live="polite"><li><code>ct₀</code><span>fresh encryption</span><b>12 noise</b></li></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mathematics-section section-block" id="mathematics" aria-labelledby="math-title">
+    <div class="page-shell">
+      <div class="section-heading reveal">
+        <div class="section-label"><span>05</span><p>Mathematical stack</p></div>
+        <div>
+          <p class="eyebrow">Seven layers</p>
+          <h2 id="math-title">The machine is built from a stack of ideas.</h2>
+        </div>
+        <p>No single theorem is “the math behind FHE.” The useful mental model moves from finite arithmetic to structure, geometry, noise, representation, control, and finally refresh.</p>
+      </div>
+
+      <ol class="math-stack reveal">
+        {% for layer in atlas.math %}
+          <li class="math-layer math-layer--{{ layer.color }}">
+            <span class="math-number">{{ layer.number }}</span>
+            <div><h3>{{ layer.title }}</h3><p>{{ layer.short }}</p></div>
+            <p>{{ layer.role }}</p>
+            <i aria-hidden="true"></i>
+          </li>
+        {% endfor %}
+      </ol>
+
+      <div class="math-bridge reveal">
+        <div class="math-formula">
+          <span class="instrument-index">THE LWE SHAPE</span>
+          <strong>b = ⟨a, s⟩ + e mod q</strong>
+        </div>
+        <div>
+          <p><i>a</i> is public randomness. <i>s</i> is the secret. <i>e</i> is a small error.</p>
+          <p>Without the error, linear algebra recovers the secret. With it, recovery becomes a hard lattice problem—while a holder of the key can still remove the structured term and decode.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="production-section section-block" id="production" aria-labelledby="production-title">
+    <div class="page-shell">
+      <div class="section-heading section-heading--wide reveal">
+        <div class="section-label"><span>06</span><p>Working systems</p></div>
+        <div>
+          <p class="eyebrow">The primitive leaves the lab</p>
+          <h2 id="production-title">FHE is useful where a narrow private query meets a large server index.</h2>
+        </div>
+        <p>The strongest deployments are not “run any cloud program privately.” They are carefully shaped protocols with small answers, controlled circuits, and client-side keys.</p>
+      </div>
+
+      <div class="deployment-grid reveal">
+        <article class="deployment deployment--edge">
+          <div class="deployment-top"><span>2021</span><i>Microsoft Edge</i></div>
+          <h3>Password Monitor</h3>
+          <p>Checks saved credentials against breach data using homomorphic encryption and an oblivious pseudorandom function, without sending the credentials in the clear.</p>
+          <div class="deployment-flow" aria-label="Browser sends an encrypted credential query to a breach corpus and decrypts the match locally">
+            <span>browser</span><i>sealed query →</i><span>breach corpus</span><i>← sealed match</i><span>local reveal</span>
+          </div>
+          <a href="https://www.microsoft.com/en-us/research/blog/password-monitor-safeguarding-passwords-in-microsoft-edge/">Microsoft Research report <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="deployment deployment--apple">
+          <div class="deployment-top"><span>2024</span><i>Apple</i></div>
+          <h3>Private lookup</h3>
+          <p>Live Caller ID Lookup uses BFV through Swift Homomorphic Encryption. Enhanced Visual Search combines HE with private nearest-neighbor search for photo enrichment.</p>
+          <div class="deployment-flow" aria-label="Device sends an encrypted lookup to a server index and decrypts candidates locally">
+            <span>device</span><i>encrypted lookup →</i><span>server index</span><i>← encrypted rows</i><span>local reveal</span>
+          </div>
+          <a href="https://machinelearning.apple.com/research/homomorphic-encryption">Apple ML Research report <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+
+      <div class="boundary-note reveal">
+        <div class="boundary-mark" aria-hidden="true"><span></span><i></i></div>
+        <div>
+          <span class="instrument-index">SECURITY BOUNDARY</span>
+          <h3>Encrypted computation does not make the whole system private.</h3>
+        </div>
+        <p>Query shape, timing, access patterns, output contents, key handling, and the surrounding protocol can still leak. FHE protects a computation boundary; it does not replace threat modeling or output governance.</p>
+      </div>
+
+      <div class="library-strip reveal" aria-label="Selected homomorphic encryption libraries">
+        <p>Working toolchains</p>
+        <a href="https://github.com/microsoft/SEAL"><strong>SEAL</strong><span>BFV · BGV · CKKS</span></a>
+        <a href="https://github.com/openfheorg/openfhe-development"><strong>OpenFHE</strong><span>multiparty · lattice FHE</span></a>
+        <a href="https://github.com/zama-ai/tfhe-rs"><strong>TFHE-rs</strong><span>integer · programmable</span></a>
+        <a href="https://github.com/apple/swift-homomorphic-encryption"><strong>Swift HE</strong><span>BFV · private lookup</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="papers-section section-block" id="papers" aria-labelledby="papers-title" data-paper-canon data-resolution="core">
+    <div class="page-shell">
+      <div class="section-heading reveal">
+        <div class="section-label"><span>07</span><p>Primary paper canon</p></div>
+        <div>
+          <p class="eyebrow">{{ atlas.paperMinYear }}—{{ atlas.paperMaxYear }} · three reading depths</p>
+          <h2 id="papers-title">The field, compressed to its decisive papers.</h2>
+        </div>
+        <p>Twenty-four works trace the operative lineage from privacy homomorphisms to native large-integer arithmetic. Change resolution without losing your place; every card links to the paper.</p>
+      </div>
+
+      <div class="paper-stats reveal" aria-label="Paper canon summary">
+        <div><strong>{{ atlas.papers | length }}</strong><span>canonical works</span></div>
+        <div><strong>{{ atlas.paperMaxYear - atlas.paperMinYear }}</strong><span>years of signal</span></div>
+        <div><strong>{{ atlas.paperTracks | length }}</strong><span>research currents</span></div>
+        <div><strong>3</strong><span>reading resolutions</span></div>
+      </div>
+
+      <div class="paper-console reveal">
+        <div class="paper-console__row">
+          <div class="paper-control" role="group" aria-label="Summary depth">
+            <span>Resolution</span>
+            <button type="button" data-paper-resolution="glance" aria-pressed="false">Glance</button>
+            <button class="is-active" type="button" data-paper-resolution="core" aria-pressed="true">Core</button>
+            <button type="button" data-paper-resolution="deep" aria-pressed="false">Deep</button>
+          </div>
+          <div class="paper-control paper-control--sort" role="group" aria-label="Paper order">
+            <span>Order</span>
+            <button class="is-active" type="button" data-paper-sort="canon" aria-pressed="true">Canon</button>
+            <button type="button" data-paper-sort="oldest" aria-pressed="false">Oldest</button>
+            <button type="button" data-paper-sort="newest" aria-pressed="false">Newest</button>
+          </div>
+          <p><output data-paper-count>{{ atlas.papers | length }}</output> papers in view</p>
+        </div>
+        <div class="paper-track-filter" role="group" aria-label="Filter by research current">
+          <button class="is-active" type="button" data-paper-track="all" aria-pressed="true"><i></i>All currents</button>
+          {% for track in atlas.paperTracks %}
+            <button type="button" data-paper-track="{{ track.id }}" aria-pressed="false"><i></i>{{ track.label }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <ol class="paper-grid" data-paper-grid>
+        {% for paper in atlas.papers %}
+          <li
+            class="paper-card"
+            data-paper-card
+            data-track="{{ paper.track }}"
+            data-year="{{ paper.year }}"
+            data-canon="{{ paper.canon }}"
+          >
+            <article>
+              <header class="paper-card__header">
+                <span class="paper-card__number">P{{ paper.canon | pad2 }}</span>
+                <span class="paper-card__year">{{ paper.year }}</span>
+                <span class="paper-card__track">{{ paper.trackLabel }}</span>
+                <span class="paper-card__difficulty">{{ paper.difficulty }}</span>
+              </header>
+              <div class="paper-card__identity">
+                <p>{{ paper.authors }}</p>
+                <h3>{{ paper.title }}</h3>
+                <span>{{ paper.venue }}</span>
+              </div>
+
+              <div class="paper-summary paper-summary--glance">
+                <p>{{ paper.oneLiner }}</p>
+              </div>
+              <div class="paper-summary paper-summary--core">
+                <p>{{ paper.core }}</p>
+              </div>
+              <div class="paper-summary paper-summary--deep">
+                {% for paragraph in paper.deepParas %}<p>{{ paragraph }}</p>{% endfor %}
+                <div class="paper-card__ideas">
+                  <span>Key ideas</span>
+                  <ul>{% for idea in paper.keyIdeas %}<li>{{ idea }}</li>{% endfor %}</ul>
+                </div>
+                <div class="paper-card__why"><span>Why it stays in the canon</span><p>{{ paper.why }}</p></div>
+              </div>
+
+              <a class="paper-card__link" href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">
+                Read the paper <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section class="reading-section section-block" id="reading" aria-labelledby="reading-title">
+    <div class="page-shell">
+      <div class="section-heading reveal">
+        <div class="section-label"><span>08</span><p>Reading paths</p></div>
+        <div>
+          <p class="eyebrow">Four ways through the canon</p>
+          <h2 id="reading-title">Do not read everything in chronological order.</h2>
+        </div>
+        <p>Choose the question you want to answer, then follow the shortest path through primary papers and working code.</p>
+      </div>
+
+      <div class="reading-paths reveal">
+        {% for path in atlas.paths %}
+          <article class="reading-path">
+            <span>{{ path.label }}</span>
+            <h3>{{ path.title }}</h3>
+            <p>{{ path.description }}</p>
+            <ol>
+              {% for step in path.steps %}
+                <li><a href="{{ step.url }}"><i>{{ step.year }}</i><strong>{{ step.title }}</strong><span aria-hidden="true">↗</span></a></li>
+              {% endfor %}
+            </ol>
+          </article>
+        {% endfor %}
+      </div>
+
+      <details class="source-ledger reveal">
+        <summary><span>Primary-source ledger</span><i>{{ atlas.sources | length }} historical references</i><b aria-hidden="true">+</b></summary>
+        <ol>
+          {% for source in atlas.sources %}
+            <li><span>{{ source.year }}</span><a href="{{ source.url }}">{{ source.title }}</a><i>{{ source.label }}</i></li>
+          {% endfor %}
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="closing-section" aria-labelledby="closing-title">
+    <div class="page-shell closing-grid">
+      <p class="eyebrow">The enduring idea</p>
+      <h2 id="closing-title">Move the program to the ciphertext.<br>Keep the key at the edge.</h2>
+      <div class="closing-seal" aria-hidden="true">
+        <svg viewBox="0 0 180 180"><circle cx="90" cy="90" r="72"/><circle cx="90" cy="90" r="52"/><path d="M28 90h24l7-18 10 37 11-52 12 66 11-49 10 34 9-19h30"/></svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page-shell">
+    <div>
+      <a class="wordmark" href="#top"><span>FHE <i>/</i> CANON</span></a>
+      <p>A visual field guide by {{ site.author }}. Built from primary papers, standards, and first-party system reports.</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ site.github }}">Source on GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://homomorphicencryption.org/standard/">HE Standard <span aria-hidden="true">↗</span></a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <p class="footer-note">All diagrams are explanatory, not security or parameter guidance. Use audited libraries and current scheme-specific recommendations for real systems.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="atlas-data">{{ atlas.client | jsonify | safe }}</script>

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "arithmetic",
+    "number": "01",
+    "title": "Finite arithmetic",
+    "short": "Modular arithmetic, number theory, CRT",
+    "role": "Defines the worlds where plaintext and ciphertext arithmetic live.",
+    "color": "blue"
+  },
+  {
+    "id": "algebra",
+    "number": "02",
+    "title": "Algebraic structure",
+    "short": "Groups, rings, fields, polynomial rings",
+    "role": "Names which operations must be preserved and how values compose.",
+    "color": "indigo"
+  },
+  {
+    "id": "geometry",
+    "number": "03",
+    "title": "Lattice geometry",
+    "short": "Vectors, bases, SVP, CVP",
+    "role": "Supplies hard geometric problems and a language for their reductions.",
+    "color": "violet"
+  },
+  {
+    "id": "probability",
+    "number": "04",
+    "title": "Structured noise",
+    "short": "Gaussians, error distributions, LWE",
+    "role": "Turns an imperfect equation into a hiding place for the secret.",
+    "color": "magenta"
+  },
+  {
+    "id": "representation",
+    "number": "05",
+    "title": "Representation",
+    "short": "Encoding, packing, FFT and NTT",
+    "role": "Folds many useful values into polynomials the machine can transform quickly.",
+    "color": "teal"
+  },
+  {
+    "id": "noise",
+    "number": "06",
+    "title": "Noise control",
+    "short": "Modulus switching, rescaling, relinearization",
+    "role": "Keeps ciphertexts decryptable as multiplication consumes the budget.",
+    "color": "amber"
+  },
+  {
+    "id": "bootstrap",
+    "number": "07",
+    "title": "Bootstrapping",
+    "short": "Evaluate decryption while encrypted",
+    "role": "Refreshes a tired ciphertext so computation can continue at arbitrary depth.",
+    "color": "green"
+  }
+]

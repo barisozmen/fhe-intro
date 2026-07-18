@@ -1,0 +1,458 @@
+[
+  {
+    "id": "rad78",
+    "year": 1978,
+    "title": "On Data Banks and Privacy Homomorphisms",
+    "authors": "Ronald L. Rivest, Len Adleman & Michael L. Dertouzos",
+    "venue": "Foundations of Secure Computation",
+    "track": "origins",
+    "trackLabel": "Origins",
+    "difficulty": "Entry",
+    "oneLiner": "The paper that names the dream: let a service transform encrypted records without first learning them.",
+    "core": "Rivest, Adleman, and Dertouzos describe privacy homomorphisms as encryption systems whose ciphertext algebra mirrors useful plaintext operations. Their examples were not secure enough to settle the problem, but the specification is remarkably modern: a remote data bank should answer meaningful questions while the sensitive records remain encoded.",
+    "deepParas": [
+      "The paper separates secrecy of storage from secrecy during use. Its motivating data-bank example asks whether a commercial service can operate on a client's encrypted data while the client alone retains the decoding key.",
+      "The constructions in the chapter do not survive modern cryptanalysis, so its canonical value is not a deployable scheme. It is the problem statement: preserve enough algebra through encryption that computation can move to the ciphertext side of the trust boundary."
+    ],
+    "keyIdeas": ["privacy homomorphism", "encrypted data banks", "algebra-preserving encryption"],
+    "why": "It gave the field its north star thirty-one years before the first full construction.",
+    "url": "https://people.csail.mit.edu/rivest/pubs/RAD78.pdf"
+  },
+  {
+    "id": "gm82",
+    "year": 1982,
+    "title": "Probabilistic Encryption",
+    "authors": "Shafi Goldwasser & Silvio Micali",
+    "venue": "STOC 1982 / JCSS 1984",
+    "track": "origins",
+    "trackLabel": "Origins",
+    "difficulty": "Core",
+    "oneLiner": "Probabilistic encryption made semantic security precise—and supplied a clean XOR-homomorphic bit cipher.",
+    "core": "Goldwasser and Micali replace deterministic public-key encryption with randomized ciphertexts and formalize the idea that a ciphertext should reveal no efficiently extractable information about its plaintext. Multiplying two GM ciphertexts corresponds to XOR of their encrypted bits, making it an early, rigorously grounded partially homomorphic scheme.",
+    "deepParas": [
+      "The decisive move is conceptual: security is defined by what any efficient adversary can learn, not by whether ciphertexts merely look scrambled. Randomness means the same bit has many possible encryptions.",
+      "Its homomorphism is deliberately narrow. Ciphertext multiplication composes encrypted bits under XOR, but it does not yield general arithmetic. That boundary—one preserved operation versus arbitrary circuits—becomes the ladder the rest of the canon climbs."
+    ],
+    "keyIdeas": ["semantic security", "randomized encryption", "encrypted XOR"],
+    "why": "It joined a useful homomorphism to the security language modern cryptography still uses.",
+    "url": "https://people.csail.mit.edu/silvio/Selected%20Scientific%20Papers/Encryption/Probabilistic_Encryption.pdf"
+  },
+  {
+    "id": "elgamal85",
+    "year": 1985,
+    "title": "A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms",
+    "authors": "Taher ElGamal",
+    "venue": "IEEE Transactions on Information Theory",
+    "track": "origins",
+    "trackLabel": "Origins",
+    "difficulty": "Entry",
+    "oneLiner": "ElGamal encryption made multiplicative structure a durable public-key primitive.",
+    "core": "ElGamal encrypts group elements so that component-wise multiplication of ciphertexts produces an encryption of the product of the messages. In exponential encodings the same structure can represent addition, which is why descendants appear in voting, aggregation, and proof systems.",
+    "deepParas": [
+      "The scheme derives security from the difficulty of discrete logarithm–style problems and uses fresh randomness for each encryption. Its algebra is exact within the chosen group.",
+      "ElGamal is not fully homomorphic: it preserves one group operation and does not natively alternate arbitrary additions and multiplications. It is canonical because it shows how useful computation can be designed around the operation an encryption scheme naturally exposes."
+    ],
+    "keyIdeas": ["multiplicative homomorphism", "discrete logarithms", "rerandomization"],
+    "why": "It became a workhorse example of choosing a protocol to fit a partial homomorphism.",
+    "url": "https://caislab.kaist.ac.kr/lecture/2010/spring/cs548/basic/B02.pdf"
+  },
+  {
+    "id": "paillier99",
+    "year": 1999,
+    "title": "Public-Key Cryptosystems Based on Composite Degree Residuosity Classes",
+    "authors": "Pascal Paillier",
+    "venue": "EUROCRYPT 1999",
+    "track": "origins",
+    "trackLabel": "Origins",
+    "difficulty": "Core",
+    "oneLiner": "Paillier turned ciphertext multiplication into plaintext addition—the classic encrypted counter.",
+    "core": "Paillier introduces probabilistic cryptosystems based on composite residuosity. In its best-known form, multiplying ciphertexts modulo n² adds their plaintexts modulo n, while exponentiating a ciphertext scales the plaintext by a known constant.",
+    "deepParas": [
+      "This combination supports encrypted sums, weighted sums, vote tallies, and sufficient statistics without disclosing individual inputs. The operation budget is broad for linear computation but does not include multiplication of two hidden values.",
+      "Paillier remains an important design lesson even in an FHE canon: if a product needs only aggregation, a simpler additive scheme may be the better security and engineering choice."
+    ],
+    "keyIdeas": ["additive homomorphism", "composite residuosity", "encrypted aggregation"],
+    "why": "It is the canonical reminder to use the least powerful homomorphism that solves the job.",
+    "url": "https://www.cs.tau.ac.il/~fiat/crypt07/papers/Pai99pai.pdf"
+  },
+  {
+    "id": "bgn05",
+    "year": 2005,
+    "title": "Evaluating 2-DNF Formulas on Ciphertexts",
+    "authors": "Dan Boneh, Eu-Jin Goh & Kobbi Nissim",
+    "venue": "TCC 2005",
+    "track": "origins",
+    "trackLabel": "Origins",
+    "difficulty": "Core",
+    "oneLiner": "BGN crossed a crucial threshold: unlimited additions and one multiplication of encrypted values.",
+    "core": "Boneh, Goh, and Nissim construct a scheme that supports arbitrarily many additions and a single multiplication by using bilinear groups. That small increase in expressive power is enough for quadratic polynomials and 2-DNF formulas.",
+    "deepParas": [
+      "BGN makes multiplicative depth explicit. Addition stays within one group; a pairing performs the one allowed multiplication and moves the result into a target group where another such multiplication is unavailable.",
+      "This is the bridge between partial and somewhat homomorphic encryption: computation is no longer defined only by operation type, but also by how many multiplicative layers the ciphertext representation can survive."
+    ],
+    "keyIdeas": ["bilinear pairings", "one multiplication", "bounded multiplicative depth"],
+    "why": "It turned circuit depth into a visible cryptographic resource.",
+    "url": "https://crypto.stanford.edu/~dabo/pubs/papers/2dnf.pdf"
+  },
+  {
+    "id": "regev05",
+    "year": 2005,
+    "title": "On Lattices, Learning with Errors, Random Linear Codes, and Cryptography",
+    "authors": "Oded Regev",
+    "venue": "STOC 2005",
+    "track": "lattices",
+    "trackLabel": "Lattice foundations",
+    "difficulty": "Deep",
+    "oneLiner": "LWE made noisy linear equations a worst-case-grounded foundation for modern lattice cryptography.",
+    "core": "Regev defines Learning with Errors: recover or distinguish a hidden linear relation when each sample contains a small error. He connects average-case LWE to worst-case lattice problems through a quantum reduction and builds a public-key cryptosystem from the assumption.",
+    "deepParas": [
+      "Without error, the hidden secret falls to linear algebra. With carefully distributed error, the problem becomes resistant to known efficient attacks. That same error also behaves like the noise carried by later homomorphic ciphertexts.",
+      "LWE is not itself an FHE scheme, but it becomes the security substrate of the second and third generations. Its linear structure admits homomorphic manipulation; its noise creates both hardness and the central correctness budget."
+    ],
+    "keyIdeas": ["Learning with Errors", "worst-case lattice reductions", "noise as hardness"],
+    "why": "It supplied the assumption on which much of practical FHE would be rebuilt.",
+    "url": "https://cims.nyu.edu/~regev/papers/qcrypto.pdf"
+  },
+  {
+    "id": "gentry09",
+    "year": 2009,
+    "title": "A Fully Homomorphic Encryption Scheme",
+    "authors": "Craig Gentry",
+    "venue": "Stanford PhD thesis / STOC 2009",
+    "track": "lattices",
+    "trackLabel": "Lattice foundations",
+    "difficulty": "Deep",
+    "oneLiner": "Gentry solved the 1978 problem by teaching a noisy scheme to evaluate its own decryption circuit.",
+    "core": "Gentry constructs a somewhat homomorphic ideal-lattice scheme, simplifies its decryption circuit, and then bootstraps it. If the scheme can homomorphically evaluate that decryption circuit, it can refresh a noisy ciphertext into a new one encrypting the same message and continue computing.",
+    "deepParas": [
+      "Every homomorphic operation consumes correctness margin. Bootstrapping evaluates decryption on an encrypted secret key, producing a ciphertext with a renewed noise budget without exposing the underlying plaintext to the evaluator.",
+      "The original construction uses ideal lattices and a squashing step, and it was not a practical system. Its lasting contribution is the blueprint: somewhat homomorphic encryption plus a sufficiently shallow decryption circuit implies fully homomorphic encryption."
+    ],
+    "keyIdeas": ["bootstrapping", "bootstrappable encryption", "squashed decryption"],
+    "why": "It converted an open-ended cryptographic dream into a construction and a research program.",
+    "url": "https://crypto.stanford.edu/craig/crypto_thesis.pdf"
+  },
+  {
+    "id": "dghv10",
+    "year": 2010,
+    "title": "Fully Homomorphic Encryption over the Integers",
+    "authors": "Marten van Dijk, Craig Gentry, Shai Halevi & Vinod Vaikuntanathan",
+    "venue": "EUROCRYPT 2010",
+    "track": "schemes",
+    "trackLabel": "Scheme design",
+    "difficulty": "Core",
+    "oneLiner": "DGHV recast Gentry’s blueprint in elementary integer arithmetic and approximate common divisors.",
+    "core": "A ciphertext is essentially a near-multiple of a secret odd integer, with the message stored in its parity. Addition and multiplication preserve the message algebra while growing the error; Gentry’s techniques then turn the somewhat homomorphic core into FHE.",
+    "deepParas": [
+      "The scheme is unusually legible: c = pq + 2r + m. Decryption reduces modulo p and then modulo 2. Homomorphic operations work because the message terms compose correctly while r tracks the accumulating noise.",
+      "Security rests on the approximate-GCD problem rather than ideal lattices. DGHV did not become the dominant practical family, but it made the mechanics of noisy encryption and bootstrapping much easier to inspect and teach."
+    ],
+    "keyIdeas": ["approximate GCD", "integer ciphertexts", "visible noise growth"],
+    "why": "It made the first-generation FHE mechanism conceptually transparent.",
+    "url": "https://eprint.iacr.org/2009/616.pdf"
+  },
+  {
+    "id": "rlwe10",
+    "year": 2010,
+    "title": "On Ideal Lattices and Learning with Errors over Rings",
+    "authors": "Vadim Lyubashevsky, Chris Peikert & Oded Regev",
+    "venue": "EUROCRYPT 2010 / JACM 2013",
+    "track": "lattices",
+    "trackLabel": "Lattice foundations",
+    "difficulty": "Deep",
+    "oneLiner": "Ring-LWE packed LWE’s hardness into polynomial rings, making structured arithmetic dramatically more compact.",
+    "core": "The paper defines Learning with Errors over rings and reduces its average-case hardness to worst-case problems on ideal lattices. Replacing vectors with ring elements gives later schemes compact keys and ciphertexts, fast polynomial multiplication, and natural SIMD-style packing.",
+    "deepParas": [
+      "Ring structure is an efficiency bargain, not free magic: a single polynomial encodes many coefficients and supports convolution-like multiplication, while the reduction explains which ideal-lattice problems underwrite the assumption.",
+      "BGV, BFV, and CKKS all rely on this structured world. The paper is therefore the mathematical hinge between LWE’s clean hardness story and the high-throughput arithmetic of modern HE libraries."
+    ],
+    "keyIdeas": ["Ring-LWE", "ideal lattices", "structured polynomial arithmetic"],
+    "why": "It made lattice-based HE compact enough to become an engineering platform.",
+    "url": "https://eprint.iacr.org/2012/230.pdf"
+  },
+  {
+    "id": "smart-vercauteren10",
+    "year": 2010,
+    "title": "Fully Homomorphic Encryption with Relatively Small Key and Ciphertext Sizes",
+    "authors": "Nigel P. Smart & Frederik Vercauteren",
+    "venue": "PKC 2010",
+    "track": "schemes",
+    "trackLabel": "Scheme design",
+    "difficulty": "Deep",
+    "oneLiner": "Smart–Vercauteren attacked the first construction’s enormous representations with a compact number-field variant.",
+    "core": "Following Gentry’s blueprint, Smart and Vercauteren encode ciphertexts as single integers modulo a public prime and support FHE over characteristic-two fields. The construction substantially reduces key and ciphertext representation relative to the original scheme.",
+    "deepParas": [
+      "The work explores how the algebraic number-field view can preserve the required homomorphism with smaller public objects and less message expansion. It also became the basis for early implementation experiments.",
+      "It is best read as an evolutionary branch rather than a present-day recommendation. Its importance is the immediate shift from mere existence toward representation size, batching, and concrete implementation."
+    ],
+    "keyIdeas": ["compact ciphertexts", "number fields", "early implementation path"],
+    "why": "It marks the moment FHE research began optimizing the construction, not just proving it possible.",
+    "url": "https://eprint.iacr.org/2009/571.pdf"
+  },
+  {
+    "id": "gentry-halevi11",
+    "year": 2011,
+    "title": "Implementing Gentry’s Fully-Homomorphic Encryption Scheme",
+    "authors": "Craig Gentry & Shai Halevi",
+    "venue": "EUROCRYPT 2011",
+    "track": "systems",
+    "trackLabel": "Systems",
+    "difficulty": "Deep",
+    "oneLiner": "The first serious implementation replaced asymptotic possibility with profiles, parameters, and bottlenecks.",
+    "core": "Gentry and Halevi implement a variant of the original ideal-lattice scheme and introduce a faster key-generation method. The paper turns the scheme into executable code and measures the concrete cost of key generation, ciphertext operations, and bootstrapping.",
+    "deepParas": [
+      "The implementation is historically slow by modern standards, but that is precisely why it matters: once the construction runs, every vague inefficiency becomes a named object that later papers can attack.",
+      "Its engineering stance becomes a recurring pattern in FHE—co-design the algebra, parameter selection, memory layout, and circuit representation rather than treating implementation as a final translation step."
+    ],
+    "keyIdeas": ["first implementation", "concrete parameterization", "measured bootstrapping"],
+    "why": "It moved FHE from a theorem into a benchmarkable machine.",
+    "url": "https://www.iacr.org/archive/eurocrypt2011/66320127/66320127.pdf"
+  },
+  {
+    "id": "bv11",
+    "year": 2011,
+    "title": "Efficient Fully Homomorphic Encryption from (Standard) LWE",
+    "authors": "Zvika Brakerski & Vinod Vaikuntanathan",
+    "venue": "FOCS 2011",
+    "track": "schemes",
+    "trackLabel": "Scheme design",
+    "difficulty": "Deep",
+    "oneLiner": "BV began the second generation: simpler LWE ciphertexts and a much better way to control dimension and noise.",
+    "core": "Brakerski and Vaikuntanathan build FHE from standard LWE and introduce techniques that keep ciphertext size and noise under control after multiplication. The work removes much of the algebraic machinery and extra assumptions surrounding first-generation schemes.",
+    "deepParas": [
+      "Multiplication naturally expands ciphertext dimension. The construction uses evaluation-key material to transform the expanded object back into the expected form, establishing the lineage of relinearization and key switching used throughout modern schemes.",
+      "The paper also clarifies that efficient leveled evaluation can be a first-class goal: if circuit depth is known, parameters can be budgeted for that depth without insisting on a bootstrap after every stage."
+    ],
+    "keyIdeas": ["standard LWE", "dimension reduction", "second-generation FHE"],
+    "why": "It opened the cleaner design line from which BGV and BFV emerge.",
+    "url": "https://eprint.iacr.org/2011/344.pdf"
+  },
+  {
+    "id": "bgv12",
+    "year": 2012,
+    "title": "(Leveled) Fully Homomorphic Encryption without Bootstrapping",
+    "authors": "Zvika Brakerski, Craig Gentry & Vinod Vaikuntanathan",
+    "venue": "ITCS 2012",
+    "track": "schemes",
+    "trackLabel": "Scheme design",
+    "difficulty": "Deep",
+    "oneLiner": "BGV made a modulus chain the fuel gauge for a known-depth encrypted circuit.",
+    "core": "BGV introduces modulus switching: shrink the ciphertext modulus while proportionally reducing noise, preserving the message and spending one level of a planned modulus chain. This yields efficient leveled FHE from LWE or Ring-LWE without requiring bootstrapping for a bounded-depth circuit.",
+    "deepParas": [
+      "The key insight is to manage the noise-to-modulus ratio rather than noise in isolation. Each switch trades absolute modulus for a healthier relative error, so parameters can be arranged as a descending chain matched to multiplicative depth.",
+      "This changes practical architecture. Many useful jobs are compiled as leveled computations and never bootstrap; bootstrapping becomes an optional depth-extension mechanism rather than the definition of every FHE workload."
+    ],
+    "keyIdeas": ["modulus switching", "leveled FHE", "planned depth"],
+    "why": "It established one of the main exact-arithmetic families implemented in modern libraries.",
+    "url": "https://eprint.iacr.org/2011/277.pdf"
+  },
+  {
+    "id": "bfv12",
+    "year": 2012,
+    "title": "Somewhat Practical Fully Homomorphic Encryption",
+    "authors": "Junfeng Fan & Frederik Vercauteren",
+    "venue": "IACR ePrint 2012/144",
+    "track": "schemes",
+    "trackLabel": "Scheme design",
+    "difficulty": "Deep",
+    "oneLiner": "Fan–Vercauteren brought Brakerski-style exact arithmetic into the Ring-LWE setting with concrete noise accounting.",
+    "core": "The paper ports an LWE-based scheme to Ring-LWE, develops optimized relinearization, and gives a detailed analysis of addition, multiplication, key switching, and bootstrapping noise. The resulting BFV lineage is designed for exact modular integer arithmetic.",
+    "deepParas": [
+      "Ciphertexts are polynomial pairs modulo a ciphertext modulus; plaintexts live modulo a separate plaintext modulus. Multiplication expands the ciphertext, and relinearization contracts it using evaluation keys while consuming part of the noise budget.",
+      "The paper’s concrete parameter derivation and operation-by-operation analysis helped close the gap between scheme description and deployable exact arithmetic. Later RNS variants make this family a practical library staple."
+    ],
+    "keyIdeas": ["exact modular arithmetic", "Ring-LWE", "optimized relinearization"],
+    "why": "It is the conceptual source of the BFV family used for exact batched computation.",
+    "url": "https://eprint.iacr.org/2012/144.pdf"
+  },
+  {
+    "id": "aes12",
+    "year": 2012,
+    "title": "Homomorphic Evaluation of the AES Circuit",
+    "authors": "Craig Gentry, Shai Halevi & Nigel P. Smart",
+    "venue": "CRYPTO 2012",
+    "track": "systems",
+    "trackLabel": "Systems",
+    "difficulty": "Deep",
+    "oneLiner": "Evaluating AES homomorphically became the era’s proving ground for packing, circuit design, and refresh.",
+    "core": "The authors evaluate the AES decryption circuit under homomorphic encryption, so conventionally encrypted data can be converted into an FHE-encrypted form without exposing the AES key. The experiment combines SIMD techniques, circuit engineering, and bootstrapping.",
+    "deepParas": [
+      "AES is not chosen because FHE needs another block cipher. It is a demanding, standardized Boolean workload and a bridge between ordinary client-side encryption and computation-ready ciphertexts.",
+      "The paper demonstrates a systems truth that persists: the useful unit is not a single gate benchmark but an end-to-end circuit mapped onto packing, key switching, and refresh operations."
+    ],
+    "keyIdeas": ["encrypted AES", "SIMD evaluation", "end-to-end benchmark"],
+    "why": "It gave early FHE a concrete, reproducible systems workload.",
+    "url": "https://eprint.iacr.org/2012/099.pdf"
+  },
+  {
+    "id": "gsw13",
+    "year": 2013,
+    "title": "Homomorphic Encryption from Learning with Errors: Conceptually-Simpler, Asymptotically-Faster, Attribute-Based",
+    "authors": "Craig Gentry, Amit Sahai & Brent Waters",
+    "venue": "CRYPTO 2013",
+    "track": "schemes",
+    "trackLabel": "Scheme design",
+    "difficulty": "Deep",
+    "oneLiner": "GSW encoded messages as approximate eigenvalues, making ciphertext multiplication look like matrix multiplication.",
+    "core": "GSW represents a ciphertext as a matrix C satisfying an approximate eigenvector relation C·s ≈ μ·s. Addition and multiplication of these matrices naturally track addition and multiplication of plaintexts, avoiding the explicit relinearization pattern of second-generation schemes.",
+    "deepParas": [
+      "The construction is conceptually powerful because the ciphertext itself acts like an operator on the secret vector. Gadget decompositions keep entries and errors manageable when these operators compose.",
+      "That representation becomes the ancestor of fast gate-bootstrapping systems. FHEW and TFHE reorganize GSW-like ciphertext products so that refreshing can also perform useful Boolean or lookup-table computation."
+    ],
+    "keyIdeas": ["approximate eigenvectors", "matrix ciphertexts", "gadget decomposition"],
+    "why": "It created the third-generation line behind fast programmable bootstrapping.",
+    "url": "https://www.iacr.org/archive/crypto2013/80420297/80420297.pdf"
+  },
+  {
+    "id": "fhew15",
+    "year": 2015,
+    "title": "FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second",
+    "authors": "Léo Ducas & Daniele Micciancio",
+    "venue": "EUROCRYPT 2015",
+    "track": "bootstrap",
+    "trackLabel": "Fast bootstrap",
+    "difficulty": "Deep",
+    "oneLiner": "FHEW reorganized refresh around fast transforms and brought a bootstrapped bit gate below one second.",
+    "core": "Ducas and Micciancio combine LWE and ring-GSW-style ciphertexts with fast Fourier techniques to evaluate and bootstrap simple bit operations in roughly half a second on a personal computer. The work changes bootstrapping from a multi-minute batch event into a per-gate design primitive.",
+    "deepParas": [
+      "The scheme moves between compact LWE ciphertexts and ring representations suited to evaluating the decryption function. A carefully structured accumulator and fast polynomial arithmetic make the refresh concrete and repeatable.",
+      "Its latency orientation differs from packed BGV/BFV-style throughput. That split—fast individual logic versus wide arithmetic batches—still shapes how practitioners choose between HE families."
+    ],
+    "keyIdeas": ["sub-second bootstrap", "FFT polynomial arithmetic", "gate evaluation"],
+    "why": "It reset the practical scale of bootstrapping and launched the fast-gate lineage.",
+    "url": "https://eprint.iacr.org/2014/816.pdf"
+  },
+  {
+    "id": "cryptonets16",
+    "year": 2016,
+    "title": "CryptoNets: Applying Neural Networks to Encrypted Data with High Throughput and Accuracy",
+    "authors": "Ran Gilad-Bachrach et al.",
+    "venue": "ICML 2016",
+    "track": "systems",
+    "trackLabel": "Systems",
+    "difficulty": "Core",
+    "oneLiner": "CryptoNets showed that a cloud model could return encrypted predictions without seeing either input or output.",
+    "core": "CryptoNets adapts a neural network to the polynomial operations supported by leveled homomorphic encryption and evaluates it over encrypted MNIST images. Batching delivers high throughput even though individual prediction latency remains substantial.",
+    "deepParas": [
+      "The network replaces unsupported nonlinearities with low-degree polynomial activations and treats multiplicative depth as an architectural constraint. This is cryptography-aware model design rather than a transparent wrapper around an arbitrary network.",
+      "The paper’s importance is the complete application boundary: the client encrypts an input, the server evaluates a trained model without the key, and only the client can decrypt the prediction. It made privacy-preserving inference tangible."
+    ],
+    "keyIdeas": ["encrypted inference", "polynomial activations", "ciphertext batching"],
+    "why": "It became the canonical demonstration that FHE could support a recognizable ML application.",
+    "url": "https://proceedings.mlr.press/v48/gilad-bachrach16.pdf"
+  },
+  {
+    "id": "tfhe16",
+    "year": 2016,
+    "title": "Faster Fully Homomorphic Encryption: Bootstrapping in Less Than 0.1 Seconds",
+    "authors": "Ilaria Chillotti, Nicolas Gama, Mariya Georgieva & Malika Izabachène",
+    "venue": "ASIACRYPT 2016",
+    "track": "bootstrap",
+    "trackLabel": "Fast bootstrap",
+    "difficulty": "Deep",
+    "oneLiner": "TFHE cut gate bootstrapping below a tenth of a second and made refresh itself a useful computation point.",
+    "core": "The paper replaces a GSW internal product with a simpler external product between GSW- and LWE-style ciphertexts. It accelerates FHEW-style bootstrapping, reduces evaluation-key size, and develops the torus-based line now associated with TFHE.",
+    "deepParas": [
+      "By changing the ciphertext product and using approximate decomposition, the authors report a bootstrap below 0.1 seconds and a much smaller bootstrapping key at their evaluated security level.",
+      "The deeper architectural idea is programmable refresh: if a system must evaluate decryption to reset noise, it can arrange for that same step to evaluate a gate or lookup function. Modern TFHE systems build integer and Boolean APIs from this primitive."
+    ],
+    "keyIdeas": ["external product", "torus representation", "programmable bootstrapping"],
+    "why": "It established the dominant low-latency family for encrypted logic and table lookup.",
+    "url": "https://eprint.iacr.org/2016/870.pdf"
+  },
+  {
+    "id": "ckks17",
+    "year": 2017,
+    "title": "Homomorphic Encryption for Arithmetic of Approximate Numbers",
+    "authors": "Jung Hee Cheon, Andrey Kim, Miran Kim & Yongsoo Song",
+    "venue": "ASIACRYPT 2017",
+    "track": "schemes",
+    "trackLabel": "Scheme design",
+    "difficulty": "Deep",
+    "oneLiner": "CKKS made approximation part of the encoding, aligning encrypted arithmetic with numerical computing.",
+    "core": "CKKS encodes vectors of real or complex values into Ring-LWE plaintexts and supports approximate addition and multiplication. A rescaling operation drops low-significance bits and reduces the ciphertext modulus, controlling magnitude and precision much like managed fixed-point arithmetic.",
+    "deepParas": [
+      "Earlier exact schemes can simulate real arithmetic by scaling integers, but intermediate values and moduli grow awkwardly. CKKS treats encryption noise and numerical approximation as one controlled error budget, so precision degrades gradually with circuit depth.",
+      "Complex canonical embedding supplies SIMD slots, while rescaling after multiplication keeps values near a chosen scale. This representation is a natural fit for linear algebra, statistics, signal processing, and machine-learning inference."
+    ],
+    "keyIdeas": ["approximate arithmetic", "rescaling", "complex SIMD packing"],
+    "why": "It created the numerical HE family most closely matched to data science workloads.",
+    "url": "https://eprint.iacr.org/2016/421.pdf"
+  },
+  {
+    "id": "ckks-bootstrap18",
+    "year": 2018,
+    "title": "Bootstrapping for Approximate Homomorphic Encryption",
+    "authors": "Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim & Yongsoo Song",
+    "venue": "EUROCRYPT 2018",
+    "track": "bootstrap",
+    "trackLabel": "Fast bootstrap",
+    "difficulty": "Deep",
+    "oneLiner": "This paper taught approximate ciphertexts to recover levels without pretending their arithmetic was exact.",
+    "core": "The authors design a CKKS bootstrapping procedure that homomorphically approximates the modular reduction implicit in decryption. The result refreshes an approximate ciphertext and restores computation depth while keeping numerical error bounded.",
+    "deepParas": [
+      "Approximate HE cannot simply reuse a bit-oriented bootstrap. The procedure transforms slots and coefficients, evaluates an approximation to modular reduction, and transforms back, all while managing scale and approximation error.",
+      "This establishes that CKKS can go beyond fixed-depth workloads. Subsequent work aggressively optimizes these transforms and polynomial approximations, but the 2018 paper defines the essential numerical shape of the refresh."
+    ],
+    "keyIdeas": ["approximate bootstrap", "homomorphic modular reduction", "level recovery"],
+    "why": "It completed the conceptual path from leveled approximate HE to unbounded approximate computation.",
+    "url": "https://eprint.iacr.org/2018/153.pdf"
+  },
+  {
+    "id": "gazelle18",
+    "year": 2018,
+    "title": "GAZELLE: A Low Latency Framework for Secure Neural Network Inference",
+    "authors": "Chiraag Juvekar, Vinod Vaikuntanathan & Anantha Chandrakasan",
+    "venue": "USENIX Security 2018",
+    "track": "systems",
+    "trackLabel": "Systems",
+    "difficulty": "Core",
+    "oneLiner": "Gazelle showed that the best private-inference system may combine HE linear algebra with garbled nonlinearities.",
+    "core": "Gazelle maps convolution and matrix multiplication to packed homomorphic kernels, then switches to garbled circuits for nonlinear layers. This hybrid design protects both client input and server model while sharply reducing online latency relative to earlier encrypted-inference systems.",
+    "deepParas": [
+      "Homomorphic encryption is exceptionally good at wide linear algebra but awkward at comparisons and common activation functions. Two-party computation has the opposite profile. Gazelle makes that boundary explicit and builds efficient conversion protocols between the representations.",
+      "It belongs in an FHE canon because it resists purity. The system-level objective is private computation, and the right protocol may use HE exactly where its algebra wins rather than forcing every layer into one primitive."
+    ],
+    "keyIdeas": ["hybrid protocols", "packed linear algebra", "garbled activations"],
+    "why": "It made primitive selection a first-class systems design decision.",
+    "url": "https://www.usenix.org/system/files/conference/usenixsecurity18/sec18-juvekar.pdf"
+  },
+  {
+    "id": "chet19",
+    "year": 2019,
+    "title": "CHET: An Optimizing Compiler for Fully-Homomorphic Neural-Network Inferencing",
+    "authors": "Roshan Dathathri et al.",
+    "venue": "PLDI 2019",
+    "track": "systems",
+    "trackLabel": "Systems",
+    "difficulty": "Core",
+    "oneLiner": "CHET turned scale, layout, rotations, and encryption parameters into compiler decisions.",
+    "core": "CHET introduces a domain-specific tensor language, an optimizing compiler, and a Homomorphic Instruction Set Architecture that separates application optimization from the underlying HE runtime. It automatically chooses ciphertext layouts and parameters for neural-network inference.",
+    "deepParas": [
+      "FHE performance depends on choices absent from ordinary tensor programs: which values share a ciphertext, when slots rotate, how scales align, and how much multiplicative depth the modulus chain must finance.",
+      "CHET elevates those choices into compilation. Its HISA abstraction is especially durable: applications and compiler passes can target a stable instruction boundary while schemes and libraries evolve beneath it."
+    ],
+    "keyIdeas": ["FHE compiler", "automatic data layout", "homomorphic ISA"],
+    "why": "It marks the shift from hand-crafted encrypted circuits toward a software toolchain.",
+    "url": "https://arxiv.org/pdf/1810.00845"
+  },
+  {
+    "id": "boneh-kim25",
+    "year": 2025,
+    "title": "Homomorphic Encryption for Large Integers from Nested Residue Number Systems",
+    "authors": "Dan Boneh & Jaehyung Kim",
+    "venue": "CRYPTO 2025",
+    "track": "systems",
+    "trackLabel": "Systems",
+    "difficulty": "Deep",
+    "oneLiner": "Nested residue systems reframe large-integer FHE as a representation problem across three arithmetic layers.",
+    "core": "Boneh and Kim compose three residue-number layers to support arithmetic modulo a prescribed large prime. Instead of treating large integers as an awkward extension of small-plaintext schemes, the construction designs the representation around wide modular arithmetic from the start.",
+    "deepParas": [
+      "The outer representation decomposes the target large integer, while inner ring and ciphertext layers exploit packed homomorphic arithmetic. Conversion and recombination are arranged so expensive encrypted operations can proceed on many smaller residues in parallel.",
+      "For 256-bit arithmetic, the paper reports substantially higher multiplication throughput and lower latency than its TFHE-rs comparison; it also demonstrates arithmetic at a 2048-bit prime modulus. The enduring lesson is workload-specific representation co-design."
+    ],
+    "keyIdeas": ["nested RNS", "large-prime plaintexts", "representation co-design"],
+    "why": "It shows the frontier moving from universal possibility toward native support for demanding arithmetic domains.",
+    "url": "https://eprint.iacr.org/2025/346.pdf"
+  }
+]

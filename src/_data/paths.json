@@ -1,0 +1,46 @@
+[
+  {
+    "id": "origin",
+    "label": "Path 01",
+    "title": "See the open problem close",
+    "description": "Start with the 1978 question, then read the construction that answered it.",
+    "steps": [
+      { "title": "On Data Banks and Privacy Homomorphisms", "year": "1978", "url": "https://people.csail.mit.edu/rivest/pubs/RAD78.pdf" },
+      { "title": "A Fully Homomorphic Encryption Scheme", "year": "2009", "url": "https://crypto.stanford.edu/craig/" },
+      { "title": "Computing Arbitrary Functions of Encrypted Data", "year": "2010", "url": "https://dl.acm.org/doi/10.1145/1666420.1666444" }
+    ]
+  },
+  {
+    "id": "lattice",
+    "label": "Path 02",
+    "title": "Follow noise into rings",
+    "description": "Understand why noise gives security, then why rings make it fast enough to use.",
+    "steps": [
+      { "title": "Learning With Errors", "year": "2005", "url": "https://doi.org/10.1145/1060590.1060603" },
+      { "title": "On Ideal Lattices and Learning With Errors Over Rings", "year": "2010", "url": "https://eprint.iacr.org/2012/230" },
+      { "title": "Leveled FHE Without Bootstrapping", "year": "2012", "url": "https://eprint.iacr.org/2011/277" }
+    ]
+  },
+  {
+    "id": "bootstrap",
+    "label": "Path 03",
+    "title": "Watch the refresh accelerate",
+    "description": "Bootstrapping moves from the theoretical escape hatch to the operation itself.",
+    "steps": [
+      { "title": "Gentry’s bootstrapping construction", "year": "2009", "url": "https://crypto.stanford.edu/craig/" },
+      { "title": "FHEW: Bootstrapping in Less Than a Second", "year": "2014", "url": "https://eprint.iacr.org/2014/816" },
+      { "title": "TFHE: Bootstrapping in Less Than 0.1 Seconds", "year": "2016", "url": "https://tfhe.github.io/" }
+    ]
+  },
+  {
+    "id": "build",
+    "label": "Path 04",
+    "title": "Build a small encrypted machine",
+    "description": "Read working code after the papers have given each operation a name.",
+    "steps": [
+      { "title": "miniFHE", "year": "Toy library", "url": "https://github.com/barisozmen/miniFHE" },
+      { "title": "BFV in Python", "year": "Exact arithmetic", "url": "https://github.com/barisozmen/bfv-python" },
+      { "title": "Swift Homomorphic Encryption", "year": "Production BFV", "url": "https://github.com/apple/swift-homomorphic-encryption" }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "name": "fhe-intro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A visual history and field guide to homomorphic encryption, built with Eleventy.",
+  "scripts": {
+    "build": "eleventy",
+    "build:cloudflare": "node scripts/build-cloudflare.mjs && node scripts/verify-cloudflare-build.mjs",
+    "serve": "eleventy --serve --port=8131",
+    "start": "npm run serve",
+    "test": "npm run build && node scripts/verify-build.mjs && npm run build:cloudflare",
+    "deploy:cloudflare": "npm test && npx --yes wrangler@4.111.0 deploy"
+  },
+  "author": "Barış Özmen",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource-variable/ibm-plex-sans": "^5.2.8",
+    "@fontsource-variable/stix-two-text": "^5.2.8"
+  }
+}

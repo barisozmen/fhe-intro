@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <title>{{ title or site.title }}</title>
+    <meta name="description" content="{{ description or site.description }}">
+    <meta name="author" content="{{ site.author }}">
+    <meta name="theme-color" content="#eaf0f4">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="{{ site.url }}">
+    <link rel="icon" href="/fhe-intro/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fhe-intro/css/site.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ title or site.title }}">
+    <meta property="og:description" content="{{ description or site.description }}">
+    <meta property="og:url" content="{{ site.url }}">
+    <meta property="og:image" content="https://bozmen.io/fhe-intro/assets/social-card.svg">
+    <meta name="twitter:card" content="summary_large_image">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the canon</a>
+    {{ content | safe }}
+
+    <aside class="cipher-radio" data-soundtrack-player aria-label="Cipher Radio: AI-composed site soundtrack">
+      <div class="cipher-radio__embed" data-soundtrack-embed aria-hidden="true"></div>
+
+      <button
+        class="cipher-radio__queue-toggle"
+        type="button"
+        data-soundtrack-queue-toggle
+        aria-expanded="false"
+        aria-controls="cipher-radio-queue"
+      >
+        <span data-soundtrack-position>Signal 01 / {{ soundtrack.tracks | length | pad2 }}</span>
+        <span>AI playlist <i data-soundtrack-queue-symbol>+</i></span>
+      </button>
+
+      <ol class="cipher-radio__queue" id="cipher-radio-queue" data-soundtrack-queue hidden>
+        {% for track in soundtrack.tracks %}
+          <li>
+            <button
+              type="button"
+              data-soundtrack-track
+              data-video-id="{{ track.videoId }}"
+              data-title="{{ track.title }}"
+              data-credit="{{ track.credit }}"
+            >
+              <span>{{ loop.index | pad2 }}</span>
+              <span>
+                <strong>{{ track.title }}</strong>
+                <small>AI-composed · {{ track.credit }} · {{ track.kind }}</small>
+              </span>
+              <em>{{ track.duration }}</em>
+            </button>
+          </li>
+        {% endfor %}
+        <li class="cipher-radio__source">
+          <a href="https://www.youtube.com/@aiva1828" target="_blank" rel="noopener noreferrer">
+            AIVA official channel <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ol>
+
+      <div class="cipher-radio__controls">
+        <span class="cipher-radio__oscillator" aria-hidden="true">
+          <i style="--bar: .46"></i>
+          <i style="--bar: .82"></i>
+          <i style="--bar: 1"></i>
+          <i style="--bar: .64"></i>
+          <i style="--bar: .34"></i>
+        </span>
+
+        <span class="cipher-radio__copy">
+          <small data-soundtrack-kicker>Cipher Radio · AI soundtrack</small>
+          <strong data-soundtrack-title>{{ soundtrack.tracks[0].title }}</strong>
+        </span>
+
+        <div class="cipher-radio__transport" aria-label="Playlist controls">
+          <button type="button" data-soundtrack-previous aria-label="Previous track">←</button>
+          <button type="button" data-soundtrack-toggle aria-pressed="false" aria-label="Play Cipher Radio">
+            <span class="cipher-radio__action" data-soundtrack-action aria-hidden="true">
+              <svg data-soundtrack-play-icon viewBox="0 0 16 16" focusable="false" aria-hidden="true">
+                <path d="M3.25 1.75 14 8 3.25 14.25Z"></path>
+              </svg>
+              <svg data-soundtrack-pause-icon viewBox="0 0 16 16" focusable="false" aria-hidden="true">
+                <rect x="3" y="2" width="3.5" height="12"></rect>
+                <rect x="9.5" y="2" width="3.5" height="12"></rect>
+              </svg>
+            </span>
+          </button>
+          <button type="button" data-soundtrack-next aria-label="Next track">→</button>
+        </div>
+      </div>
+
+      <p class="visually-hidden" role="status" aria-live="polite" data-soundtrack-status>
+        Cipher Radio is ready. Press play to connect to YouTube.
+      </p>
+    </aside>
+
+    <script src="/fhe-intro/js/atlas.js" type="module"></script>
+  </body>
+</html>
